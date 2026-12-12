@@ -2,6 +2,18 @@
 
 Semua perubahan penting pada remind+ (dulu Poin Mandiri), dari yang terbaru.
 
+## 4.0.0 — 12 Desember 2026
+### Aplikasi Android ditulis ulang jadi native
+- Aplikasi Android sekarang aplikasi native (Kotlin + Jetpack Compose). Tidak ada lagi tampilan web di dalamnya, jadi membuka aplikasi, pindah halaman, dan menggulir terasa lebih cepat.
+- Akun dan data tetap sama: masuk dengan akun yang sama (email atau Google), dan semua tugas, ujian, jadwal, kas, pengingat, poin, dan riwayat tersinkron dengan versi web dan iPhone.
+- Semua fitur ikut: Beranda (Utama, Kalender, Agenda, Statistik), Tugas, Ujian & Nilai, Jadwal (salin, bagikan QR, terima jadwal teman, impor PDF), Kas, Pengingat, Riwayat, dan semua bagian Pengaturan.
+- Pembaca PDF jadwal sekolah ikut ditulis ulang di Kotlin dan dibaca langsung di perangkat. Hasilnya sama persis dengan versi web untuk jadwal biasa, jadwal 23–27 Nov, dan jadwal ASAS. Format lain tetap bisa dibaca Gemini dengan kunci API sendiri.
+- Screensaver sekarang layar native: jam, cuaca, pelajaran sekarang + progres, sisa jadwal, agenda, hitung mundur, dan poin.
+- Widget kecil dan widget besar tetap sama.
+- Pasang di atas aplikasi lama: data, sesi masuk, tema, bahasa, dan kunci Gemini dipindahkan otomatis sekali saat pertama dibuka.
+- Terima jadwal teman: buka link jadwal (atau bagikan link-nya ke remind+), atau tempel link-nya di menu Jadwal → Terima jadwal teman. Memindai QR langsung dari dalam aplikasi belum ada; pakai aplikasi Kamera atau Google Lens.
+- Proyek bisa dibuka dan dijalankan langsung di Android Studio (folder `android/`).
+
 ## 3.15.0 — 26 November 2026
 ### Impor jadwal ujian dari PDF (mis. ASAS 30 Nov–3 Des)
 - Pembaca PDF bawaan sekarang mengenali jadwal ujian sekolah:

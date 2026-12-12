@@ -5,7 +5,7 @@ Aplikasi web yang bisa dipasang di Android (PWA), dengan akun online yang tersin
 
 **Buka:** https://vanoofiahkahi.github.io/poin-mandiri/
 
-**Aplikasi Android (dengan widget kecil, dan widget besar berisi cuaca & sisa jadwal hari ini):** unduh `remindplus.apk` dari [Releases](https://github.com/vanoofiahkahi/poin-mandiri/releases/latest). APK dibuat otomatis oleh GitHub Actions dari folder `android/`, dan semua file aplikasi (HTML, JS, CSS, ikon, font) ikut dibundel di dalamnya, jadi aplikasi Android terbuka tanpa internet. Setiap perubahan aplikasi menghasilkan APK baru.
+**Aplikasi Android (native):** unduh `remindplus.apk` dari [Releases](https://github.com/vanoofiahkahi/poin-mandiri/releases/latest), atau buka folder `android/` di Android Studio lalu tekan Run. Sejak versi 4.0 aplikasi Android ditulis ulang dengan Kotlin + Jetpack Compose (tanpa WebView), memakai akun dan data yang sama dengan versi web/iPhone. Termasuk widget kecil, widget besar berisi cuaca & sisa jadwal hari ini, dan screensaver.
 
 ## Fitur
 - **Tugas** dengan tingkat kesulitan, deadline, dan poin
@@ -22,4 +22,4 @@ Aplikasi web yang bisa dipasang di Android (PWA), dengan akun online yang tersin
 - Alarm darurat, Bahasa Indonesia & English, mode terang/gelap, 6 warna aksen, liquid glass
 
 ## Changelog
-Versi terbaru: **3.15.0** — lihat semua perubahan di [CHANGELOG.md](CHANGELOG.md).
+Versi terbaru: **4.0.0** (Android native) — web **3.15.0** — lihat semua perubahan di [CHANGELOG.md](CHANGELOG.md).
