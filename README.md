@@ -22,4 +22,4 @@ Aplikasi web yang bisa dipasang di Android (PWA), dengan akun online yang tersin
 - Alarm darurat, Bahasa Indonesia & English, mode terang/gelap, 6 warna aksen, liquid glass
 
 ## Changelog
-Versi terbaru: **4.0.0** (Android native) — web **3.15.0** — lihat semua perubahan di [CHANGELOG.md](CHANGELOG.md).
+Versi terbaru: **4.0.0** (Android native) — web **3.16.0** — lihat semua perubahan di [CHANGELOG.md](CHANGELOG.md).

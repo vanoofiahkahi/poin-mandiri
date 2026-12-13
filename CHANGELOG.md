@@ -2,6 +2,12 @@
 
 Semua perubahan penting pada remind+ (dulu Poin Mandiri), dari yang terbaru.
 
+## 3.16.0 — 14 Desember 2026
+### Jadikan kegiatan sebagai pelajaran biasa
+- Di Jadwal, ketuk istirahat atau kegiatan (misalnya "Student Presentation Preparation") lalu pilih **Jadikan pelajaran**.
+- Pilih mata pelajarannya, atau buat mata pelajaran baru dengan nama kegiatan itu. Durasinya tetap sama, dan sesudah itu bisa diberi catatan, dijadikan ujian, dan ikut dihitung sebagai pelajaran.
+- Tersedia di versi web/iPhone dan aplikasi Android.
+
 ## 4.0.0 — 12 Desember 2026
 ### Aplikasi Android ditulis ulang jadi native
 - Aplikasi Android sekarang aplikasi native (Kotlin + Jetpack Compose). Tidak ada lagi tampilan web di dalamnya, jadi membuka aplikasi, pindah halaman, dan menggulir terasa lebih cepat.

@@ -221,8 +221,16 @@ private fun SlotRow(d: String, s: Slot, ex: Exam?, count: Int) {
         }
         AnimatedVisibility(open, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
             FlowRow(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                if (s.brk) Btn(tx("Ubah"), { openBreak(it) { l, m -> it.l = l; it.min = m; ttChanged(d) } }, kind = "ghost", icon = "pencil", small = true)
-                else {
+                if (s.brk) {
+                    Btn(tx("Ubah"), { openBreak(it) { l, m -> it.l = l; it.min = m; ttChanged(d) } }, kind = "ghost", icon = "pencil", small = true)
+                    Btn(tx("Jadikan pelajaran"), {
+                        openToLesson(it) { sid ->
+                            val name = tx(it.l).ifEmpty { tx("Istirahat") }
+                            it.o.put("k", "l").put("s", sid).put("n", 1).remove("l")   // durasi menit tetap sama
+                            ttChanged(d, -1); Store.toast(T("{0} dijadikan pelajaran", name))
+                        }
+                    }, kind = "ghost", icon = "book", small = true)
+                } else {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         IconBtn("minus", {
                             if (it.min > 0) { if (it.min > 5) { it.min = maxOf(5, it.min - 5); ttChanged(d) } } else if (it.n > 1) { it.n--; ttChanged(d) }
@@ -343,6 +351,34 @@ fun openBreak(x: TTItem?, done: (String, Int) -> Unit) {
             }
             Field(tx("Nama"), l, { l = it }, Modifier.padding(bottom = 14.dp))
             Field(tx("Durasi (menit)"), m, { m = it }, number = true)
+        }
+    }
+}
+
+/** Kegiatan/istirahat → pelajaran biasa: pilih mapel, atau buat mapel baru bernama kegiatan itu. */
+fun openToLesson(x: TTItem, done: (String) -> Unit) {
+    val name = tx(x.l).trim(); val key = name.lowercase()
+    Pop.open { close ->
+        val p = P
+        val subs = subjs().sortedByDescending { it.n.lowercase() == key }
+        val newHue = (S.arr("subj").length() * 47 + 15) % 360
+        @Composable fun tile(m: Modifier, h: Int, title: String, sub: String, plus: Boolean, f: () -> Unit) {
+            Column(m.heightIn(min = 64.dp).clip(RoundedCornerShape(14.dp)).background(Color.hsl(h.toFloat(), .7f, .55f).copy(alpha = if (p.dark) .14f else .10f))
+                .border(1.dp, Color.hsl(h.toFloat(), .7f, .55f).copy(alpha = .35f), RoundedCornerShape(14.dp)).clickable { f(); close() }.padding(10.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) { if (plus) { Ic("plus", 15.dp, p.text); Spacer(Modifier.width(4.dp)) }; Txt(title, 14, FontWeight.Bold, max = 3) }
+                if (sub.isNotEmpty()) Faint(sub, 11, max = 2)
+            }
+        }
+        Modal(tx("Jadikan pelajaran"), close, wide = true, actions = { Btn(tx("Batal"), close, kind = "ghost") }) {
+            Muted(T("{0} · {1} menit", name.ifEmpty { tx("Kegiatan") }, x.min) + ". " + tx("Durasinya tetap sama. Pilih mata pelajarannya:"), 13, Modifier.padding(bottom = 14.dp))
+            val tiles = buildList<@Composable (Modifier) -> Unit> {
+                if (name.isNotEmpty()) add { m -> tile(m, newHue, name, tx("Buat mata pelajaran baru"), true) {
+                    val ex = subjs().find { it.n.lowercase() == key }
+                    if (ex != null) done(ex.id) else { val id = uid(); S.arr("subj").put(JSONObject().put("id", id).put("n", name.take(80)).put("t", "").put("h", newHue)); done(id) }
+                } }
+                subs.forEach { s -> add { m -> tile(m, s.h, s.n, s.t, false) { done(s.id) } } }
+            }
+            BoxWithConstraints { Grid(if (maxWidth >= 480.dp) 3 else 2, 8.dp, content = tiles) }
         }
     }
 }

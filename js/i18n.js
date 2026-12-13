@@ -223,7 +223,7 @@
     'Pakai inisial': 'Use initial', 'Atau pilih emoji': 'Or pick an emoji', 'Warna': 'Colour', 'Foto tidak bisa dibuka': "This photo can't be opened", 'Foto profil disimpan': 'Profile picture saved',
 
     'Lihat changelog': 'View changelog', 'Changelog belum bisa dimuat. Coba lagi saat online.': "The changelog couldn't load. Try again when online.", 'Tutup': 'Close',
-    'Ujian{0}': 'Exam{0}', 'Lihat ujian': 'View exam', 'Jadikan ujian': 'Mark as exam', 'Dari menu Ujian': 'From the Exams page', '{0} ujian': n => `${n} exam${s(n)}`,
+    'Ujian{0}': 'Exam{0}', 'Lihat ujian': 'View exam', 'Jadikan ujian': 'Mark as exam', 'Jadikan pelajaran': 'Make it a lesson', 'Buat mata pelajaran baru': 'Create a new subject', 'Durasinya tetap sama. Pilih mata pelajarannya:': 'The duration stays the same. Pick the subject:', '{0} dijadikan pelajaran': '{0} is now a lesson', 'Kegiatan': 'Activity', '{0} · {1} menit': '{0} · {1} min', 'Dari menu Ujian': 'From the Exams page', '{0} ujian': n => `${n} exam${s(n)}`,
     'Dari jadwal:': 'From timetable:', 'Lihat di jadwal': 'View in timetable',
     'Profil & akun': 'Profile & account', 'Poin & level': 'Points & levels', 'Data & cadangan': 'Data & backup', 'Tentang': 'About', 'Tema': 'Theme', 'Efek': 'Effects',
     'Waktu pengingat': 'Reminder times', 'Alarm & notifikasi': 'Alarms & notifications', 'Cadangan': 'Backup', 'Akun dan semua datanya dihapus dari server.': 'Your account and all its data are deleted from the server.',

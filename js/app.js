@@ -14,7 +14,7 @@ const lsGet = (k, d = null) => { try { const v = localStorage.getItem(k); return
 const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 const lsDel = k => { try { localStorage.removeItem(k); } catch (e) {} };
 const DAY = 864e5;
-const VERSION = '3.15.0';
+const VERSION = '3.16.0';
 
 /* ================= Aplikasi Android (WebView + jembatan native) ================= */
 const NATIVE = window.RemindNative || null;
@@ -2013,7 +2013,7 @@ addEventListener('resize', () => { const bl = $('#ttDays .tt-blob'); if (bl) pla
 function ttRowHtml(s, ex) {
   const { it, i, a, b } = s, open = TT_OPEN === i, live = ttLive(a, b);
   const ctl = open ? `<div class="tt-ctl">
-      ${it.k === 'b' ? `<button class="btn ghost sm" data-tbe="${i}">${I('pencil')}Ubah</button>`
+      ${it.k === 'b' ? `<button class="btn ghost sm" data-tbe="${i}">${I('pencil')}${tx('Ubah')}</button><button class="btn ghost sm" data-tbl="${i}">${I('book')}${tx('Jadikan pelajaran')}</button>`
         : `<div class="tt-step"><button class="icon-btn sm" data-tm="${i}" aria-label="Kurangi sesi">−</button><b class="num">${it.min > 0 ? T`${it.min} menit` : T`${it.n} sesi`}</b><button class="icon-btn sm" data-tp="${i}" aria-label="Tambah sesi">+</button></div>`
           + (ex ? `<button class="btn ghost sm" data-tgo="ujian">${I('cap')}${tx('Lihat ujian')}</button>` : `<button class="btn ghost sm" data-txm="${i}" data-a="${a}">${I('cap')}${tx('Jadikan ujian')}</button>`)
           + `<button class="btn ghost sm" data-tnt="${i}">${I('pencil')}${tx('Catatan')}</button>`}
@@ -2103,6 +2103,13 @@ function ttBindDay(box) {
   });
   $$('[data-tnt]', box).forEach(b => b.onclick = async () => { const x = items()[+b.dataset.tnt]; const v = await ttNoteModal(x); if (!v) return; if (v.v) x.note = v.v; else delete x.note; ttChanged(); });
   $$('[data-tbe]', box).forEach(b => b.onclick = async () => { const x = items()[+b.dataset.tbe]; const d = await breakModal(x); if (d) { Object.assign(x, d); ttChanged(); } });
+  $$('[data-tbl]', box).forEach(b => b.onclick = async () => {
+    const x = items()[+b.dataset.tbl]; const sid = await toLessonModal(x); if (!sid) return;
+    const name = tx(x.l) || tx('Istirahat');
+    x.k = 'l'; x.s = sid; x.n = 1; delete x.l; // durasi menit tetap sama
+    TT_OPEN = -1; ttChanged();
+    toast(T`${name} dijadikan pelajaran`);
+  });
   $('#ttAddL', box).onclick = async () => {
     if (!S.subj.length) { toast(tx('Tambahkan mata pelajaran dulu')); subjModal(); return; }
     const d = await lessonModal(); if (!d) return;
@@ -2219,6 +2226,25 @@ function lessonModal() {
   const m = $('#modal');
   $$('#lmN button', m).forEach(b => b.onclick = () => { n = +b.dataset.n; $$('#lmN button', m).forEach(x => x.classList.toggle('on', x === b)); });
   $$('.tt-pick button', m).forEach(b => b.onclick = () => { m._pick = { s: b.dataset.s, n }; $('.acts .btn', m).click(); });
+  return p.then(() => { const r = m._pick; m._pick = null; return r || null; });
+}
+/* Kegiatan/istirahat → pelajaran biasa: pilih mapel, atau buat mapel baru dengan nama kegiatan itu */
+function toLessonModal(x) {
+  const name = (tx(x.l) || '').trim(), key = name.toLowerCase();
+  const subs = [...S.subj].sort((a, b) => (b.n.toLowerCase() === key) - (a.n.toLowerCase() === key));
+  const p = modal({ title: tx('Jadikan pelajaran'), wide: true,
+    html: `<p class="muted small" style="margin:-4px 0 14px">${T`${name || tx('Kegiatan')} · ${x.min} menit`}. ${tx('Durasinya tetap sama. Pilih mata pelajarannya:')}</p>
+      <div class="tt-pick">${name ? `<button type="button" data-new="1" style="--h:${(S.subj.length * 47 + 15) % 360}"><b>${I('plus')} ${esc(name)}</b><small>${tx('Buat mata pelajaran baru')}</small></button>` : ''}${subs.map(s => `<button type="button" data-s="${s.id}" style="--h:${s.h}"><b>${esc(s.n)}</b><small>${esc(s.t || '')}</small></button>`).join('')}</div>`,
+    actions: [{ label: 'Batal', cls: 'ghost', value: null }] });
+  const m = $('#modal');
+  $$('.tt-pick button', m).forEach(b => b.onclick = () => {
+    if (b.dataset.new) {
+      let s = S.subj.find(y => y.n.toLowerCase() === key);
+      if (!s) { s = { id: uid(), n: name.slice(0, 80), t: '', h: (S.subj.length * 47 + 15) % 360 }; S.subj.push(s); }
+      m._pick = s.id;
+    } else m._pick = b.dataset.s;
+    $('.acts .btn', m).click();
+  });
   return p.then(() => { const r = m._pick; m._pick = null; return r || null; });
 }
 /* Istirahat / kegiatan dengan durasi bebas */
